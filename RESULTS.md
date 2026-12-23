@@ -37,3 +37,27 @@ on ten positive checkpoints per condition with 256 inputs per group. The
 SIG result did not carry over. Different checkpoints, reference selection
 and paired sampling prevent attribution to any one factor. Calibration
 affects the flagging metrics but cannot explain the AUROC difference.
+
+## Follow-up: reference selection and size
+
+A new fixed-partition evaluation used eight benign and eight positive models per
+condition with disjoint reference candidates, 128 calibration rows and 128 paired
+queries. Compare matched BadNets probes and nested sets of 256 versus 512 correctly
+classified reference images. Positive-model mean input AUROC:
+
+| Condition | Stored / 256 references | Matched / 256 references | Matched / 512 references |
+|---|---:|---:|---:|
+| BadNets | .4973 | .7421 | .7758 |
+| BPP | .6855 | .6855 | .7002 |
+| SIG | .9177 | .9177 | .9654 |
+
+For SIG, TPR increased from .6143 to .7656 and FPR from .0459 to .0684. The
+ranking score was fixed. On the previously seen SIG models, the mean input AUROC
+was .5223 with shuffled references, .8091 with first-correct references, and
+.8326 with first-correct references excluding all calibration and query IDs.
+This exploratory comparison supports sensitivity to reference composition even
+without overlap. The original CLI keeps its fixed 256-reference protocol; the
+512-reference comparison used a separate private harness and disjoint partitions.
+Do not choose references using test scores. No new generalized detection claim
+is made; performance varies by checkpoint, and model-specific BadNets probes
+require known training metadata.
